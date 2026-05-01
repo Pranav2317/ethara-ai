@@ -12,7 +12,7 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-userSchema.index({ email: 1 });
+// unique: true already creates the index for email, so no additional index declaration is needed.
 
 userSchema.pre('save', async function (next) {
   if (!this.isModified('password')) return next();
